@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideology & Constitution of Pakistan</title>
+<link rel="icon" type="image/png" href="/logo/logo3.PNG">
+    <!-- Vercel Web Analytics -->
+<script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/subject.css">
+</head>
+<body>
+ <nav class="navbar">
+    <div class="logo">
+        <a href="../index.html" class="logo-link"><span>Past Papers</span></a>
+    </div>
+
+    <div class="nav-links nav-pill">
+        <a href="https://github.com/Bahadur-Ali03" target="_blank" title="GitHub">GitHub</a>
+        <span class="nav-dot">·</span>
+        <a href="https://www.linkedin.com/in/bahadur-ali-4494a8338/" target="_blank" title="LinkedIn">LinkedIn</a>
+        <span class="nav-dot">·</span>
+        <span class="nav-name">Bahadur Ali</span>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to dark mode" title="Dark mode">🌙</button>
+    </div>
+</nav>
+
+    <div class="container">
+        <!-- Subject Header -->
+        <div class="subject-header">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> 
+                <span class="separator">></span> 
+                <span class="current">Ideology & Constitution of Pakistan</span>
+            </div>
+            <h1>Ideology & Constitution of Pakistan</h1>
+            <p>Study of Pakistan's ideological foundation, constitutional history, and legal framework</p>
+            <div class="subject-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalPapers">0</span>
+                    <span class="stat-label">Papers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="latestYear">—</span>
+                    <span class="stat-label">Latest</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Categories -->
+        <div class="exam-categories">
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="mid1">Mid 1</button>
+                <button class="tab-btn" data-category="mid2">Mid 2</button>
+                <button class="tab-btn" data-category="final">Final</button>
+                <button class="tab-btn" data-category="quiz">Notes</button>
+            </div>
+        </div>
+               <!-- Difficulty Filter -->
+<!-- Difficulty Filter -->
+<div class="difficulty-filter">
+    <div class="filter-container">
+        <div class="filter-label">Filter by Difficulty</div>
+        <div class="filter-buttons">
+            <button class="filter-btn all active" data-difficulty="all">
+                <span class="filter-icon">📚</span>
+                <span>All Levels</span>
+                <span class="filter-count" id="countAll">0</span>
+            </button>
+            <button class="filter-btn easy" data-difficulty="easy">
+                <span class="filter-icon">✓</span>
+                <span>Easy (3.0-3.8)</span>
+                <span class="filter-count" id="countEasy">0</span>
+            </button>
+            <button class="filter-btn medium" data-difficulty="medium">
+                <span class="filter-icon">⚡</span>
+                <span>Medium (3.9-4.2)</span>
+                <span class="filter-count" id="countMedium">0</span>
+            </button>
+            <button class="filter-btn hard" data-difficulty="hard">
+                <span class="filter-icon">🔥</span>
+                <span>Hard (4.3-5.0)</span>
+                <span class="filter-count" id="countHard">0</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+        
+        <!-- Papers Grid -->
+        <div class="papers-section">
+            <div class="papers-grid" id="papersGrid">
+                <!-- Papers will be loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="../js/subject-data.js"></script>
+    <script src="../js/subject.js"></script>
+    <script src="../js/theme.js"></script>
+</body>
+
+</html>
+

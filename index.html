@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAST Past Papers - NUCES</title>
+    <meta name="robots" content="index, follow">
+
+    
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/logo/logo3.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/logo/logo3.png">
+<link rel="shortcut icon" href="/favicon.ico">
+    
+    <!-- SEO Meta Tags -->
+<meta name="description" content="FAST NUCES past papers for Karachi and Lahore campuses. Download solved and unsolved exam papers for Programming Fundamentals, Calculus, Data Structures, Database Systems, and other Computer Science subjects.">
+<meta name="keywords" content="FAST NUCES past papers, FAST past papers Karachi, FAST past papers Lahore, FAST university exam papers, programming fundamentals past papers, data structures past papers, database systems past papers, computer science past papers FAST">
+    <meta name="author" content="Bahadur Ali">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fast-past-papers.vercel.app/">
+    <meta property="og:title" content="FAST Past Papers - NUCES">
+    <meta property="og:description" content="Find and download past papers for FAST NUCES subjects instantly">
+    <meta property="og:image" content="https://fast-past-papers.vercel.app/logo/icon-512.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://fast-past-papers.vercel.app/">
+    <meta name="twitter:title" content="FAST Past Papers - NUCES">
+    <meta name="twitter:description" content="Find and download past papers for FAST NUCES subjects instantly">
+    <meta name="twitter:image" content="https://fast-past-papers.vercel.app/logo/icon-512.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Meta tags for mobile -->
+    <meta name="theme-color" content="#065f46">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FAST Papers">
+    
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" href="/logo/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/logo/icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/logo/icon-512.png">
+    
+    <!-- Windows tiles -->
+    <meta name="msapplication-TileImage" content="/logo/icon-192.png">
+    <meta name="msapplication-TileColor" content="#065f46">
+
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZJG1RB5K9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DZJG1RB5K9');
+    </script>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <!-- Navbar -->
+   <nav class="navbar">
+    <div class="logo">
+        <span>Past Papers</span>
+    </div>
+
+    <div class="nav-links nav-pill">
+        <a href="https://github.com/Bahadur-Ali03" target="_blank" title="GitHub">GitHub</a>
+        <span class="nav-dot">·</span>
+        <a href="https://www.linkedin.com/in/bahadur-ali-4494a8338/" target="_blank" title="LinkedIn">LinkedIn</a>
+        <span class="nav-dot">·</span>
+        <span class="nav-name">Bahadur Ali</span>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to dark mode" title="Dark mode">🌙</button>
+    </div>
+</nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero hero-split">
+            <div class="hero-left">
+                <h1>
+                    <span class="title-main">FAST</span>
+                    <span class="title-accent">Past Papers</span>
+                </h1>
+                <p>Find and download past papers for your subjects instantly</p>
+
+                <!-- Search Bar -->
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Search for a subject..." id="searchInput">
+                    <button type="button" class="search-btn" id="searchBtn">Search</button>
+                </div>
+            </div>
+
+            <div class="hero-illustration" aria-hidden="true">
+                <div class="paper-card paper-peach">
+                    <span class="paper-label">Physics</span>
+                    <span class="paper-line"></span>
+                    <span class="paper-line short"></span>
+                    <span class="paper-line"></span>
+                </div>
+                <div class="paper-card paper-yellow">
+                    <span class="paper-label">English</span>
+                    <span class="paper-line"></span>
+                    <span class="paper-line"></span>
+                    <span class="paper-line short"></span>
+                </div>
+                <div class="paper-card paper-lilac">
+                    <span class="paper-label">ICT</span>
+                    <span class="paper-line"></span>
+                    <span class="paper-line short"></span>
+                    <span class="paper-line"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results (Initially Hidden) -->
+        <div class="search-results" id="searchResults">
+            <h3>Search Results</h3>
+            <div class="results-list" id="resultsList"></div>
+        </div>
+
+        <!-- Recently Viewed (shown via localStorage when available) -->
+        <div class="recent-section" id="recentSection" style="display: none;">
+            <div class="recent-header">
+                <h3>Recently Viewed</h3>
+                <button type="button" class="clear-recent-btn" id="clearRecentBtn">Clear</button>
+            </div>
+            <div class="recent-pills" id="recentPills"></div>
+        </div>
+
+        <!-- Subjects Grid -->
+        <div class="subjects-section">
+            <h2>Available Subjects</h2>
+
+            <!-- Category Filter Pills -->
+            <div class="category-filter-bar" id="categoryFilterBar" role="tablist" aria-label="Filter subjects by category">
+                <button type="button" class="cat-pill active" data-category="all">All</button>
+                <button type="button" class="cat-pill" data-category="cs-core">CS Core</button>
+                <button type="button" class="cat-pill" data-category="lab">Lab</button>
+                <button type="button" class="cat-pill" data-category="math">Math</button>
+                <button type="button" class="cat-pill" data-category="theory">Theory</button>
+            </div>
+
+            <div class="subjects-grid" id="subjectsGrid">
+                <!-- Subjects will be loaded by JavaScript -->
+            </div>
+        </div>
+
+        
+       <!-- Footer Engagement Section -->
+<div class="engagement-footer">
+    <div class="engagement-grid">
+        <div class="engagement-item" data-action="feedback">
+            <a href="https://forms.gle/jS3CsHTPonmgdevV6" target="_blank">
+                <div class="engagement-icon">💬</div>
+                <h3>Submit Feedback</h3>
+                <p>Share your thoughts and suggestions</p>
+            </a>
+        </div>
+        <div class="engagement-item" data-action="collaborate">
+            <a href="https://forms.gle/6QMT79jmbsqUNT8r5" target="_blank">
+                <div class="engagement-icon">🤝</div>
+                <h3>Collaborate</h3>
+                <p>Help us add more papers</p>
+            </a>
+        </div>
+        <div class="engagement-item" data-action="suggest">
+            <a href="https://forms.gle/SYz4WbhxCQS2h5Sf6" target="_blank">
+                <div class="engagement-icon">💡</div>
+                <h3>Suggest Features</h3>
+                <p>Request new functionality</p>
+            </a>
+        </div>
+        <div class="engagement-item" data-action="contact">
+            <a href="mailto:i233039@isb.nu.edu.pk?subject=Quick Contact" target="_blank">
+                <div class="engagement-icon">📧</div>
+                <h3>Quick Contact</h3>
+                <p>Get in touch with us</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Load JavaScript -->
+    <script src="/js/theme.js"></script>
+    <script src="/js/data.js"></script>
+    <script src="/js/search.js"></script>
+    <script src="/js/main.js"></script>
+        <script src="/analytics.js"></script>
+      
+</body>
+<!-- ADD THIS RIGHT AFTER <body> TAG in index.html -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Subject...</div>
+        <div class="loading-subtext">Please wait while we prepare your content</div>
+    </div>
+</div>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

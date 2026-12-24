@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Architecture</title>
+<link rel="icon" type="image/png" href="/logo/logo3.PNG">
+      <!-- Vercel Web Analytics -->
+<script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/subject.css">
+</head>
+<body>
+ <nav class="navbar">
+    <div class="logo">
+        <a href="../index.html" class="logo-link"><span>Past Papers</span></a>
+    </div>
+
+    <div class="nav-links nav-pill">
+        <a href="https://github.com/Bahadur-Ali03" target="_blank" title="GitHub">GitHub</a>
+        <span class="nav-dot">·</span>
+        <a href="https://www.linkedin.com/in/bahadur-ali-4494a8338/" target="_blank" title="LinkedIn">LinkedIn</a>
+        <span class="nav-dot">·</span>
+        <span class="nav-name">Bahadur Ali</span>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to dark mode" title="Dark mode">🌙</button>
+    </div>
+</nav>
+
+    <div class="container">
+        <!-- Subject Header -->
+        <div class="subject-header">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> 
+                <span class="separator">></span> 
+                <span class="current">Computer Architecture</span>
+            </div>
+            <h1>Computer Architecture</h1>
+            <p>Study of computer organization, design, and performance analysis</p>
+            <div class="subject-stats">
+                <div class="stat">
+                    <span class="stat-number">25</span>
+                    <span class="stat-label">Papers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2024</span>
+                    <span class="stat-label">Latest</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Categories -->
+        <div class="exam-categories">
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="mid1">Mid 1</button>
+                <button class="tab-btn" data-category="mid2">Mid 2</button>
+                <button class="tab-btn" data-category="final">Final</button>
+                <button class="tab-btn" data-category="assignment">Assignment</button>
+            </div>
+        </div>
+
+        <!-- Papers Grid (Dynamic) -->
+        <div class="papers-section">
+            <div class="papers-grid" id="papersGrid">
+                <!-- Papers will be loaded dynamically by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript Files -->
+    <script src="../js/subject-data.js"></script>
+    <script>
+        // Set the current subject for this page
+        const currentSubjectId = 'computer-architecture';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentCategory = 'mid1';
+            
+            // Initialize the page
+            initializePage();
+            
+            function initializePage() {
+                setupTabListeners();
+                loadPapers(currentCategory);
+            }
+            
+            function setupTabListeners() {
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                tabButtons.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const category = this.getAttribute('data-category');
+                        switchCategory(category);
+                    });
+                });
+            }
+            
+            function switchCategory(category) {
+                currentCategory = category;
+                
+                // Update active tab
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector(`[data-category="${category}"]`).classList.add('active');
+                
+                // Load papers for the new category
+                loadPapers(category);
+            }
+            
+            function loadPapers(category) {
+                const papersGrid = document.getElementById('papersGrid');
+                const currentSubject = subjectPapers[currentSubjectId];
+                const papers = currentSubject.papers[category] || [];
+                
+                if (papers.length === 0) {
+                    papersGrid.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No papers available</h3>
+                            <p>Papers for this category will be added soon.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                papersGrid.innerHTML = papers.map(paper => createPaperCard(paper)).join('');
+                
+                // Add event listeners to paper cards
+                setupPaperCardListeners();
+            }
+            
+            function createPaperCard(paper) {
+                return `
+                    <div class="paper-card" data-paper-id="${paper.id}">
+                        <div class="paper-header">
+                            <div class="paper-info">
+                                <h3>${paper.title}</h3>
+                                <div class="paper-year">${paper.semester} ${paper.year}</div>
+                            </div>
+                            <div class="paper-icon">CA</div>
+                            <div class="expand-indicator">▼</div>
+                        </div>
+                        <div class="paper-download">
+                            <div class="download-info">
+                                <p><strong>File Information:</strong></p>
+                                <p>Size: <span class="file-size">${paper.fileSize}</span></p>
+                                <p>Format: PDF</p>
+                            </div>
+                            <button class="download-btn" onclick="downloadPaper('${paper.downloadUrl}', '${paper.title}')">
+                                <span class="download-icon">⬇</span>
+                                Download Paper
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function setupPaperCardListeners() {
+                const paperCards = document.querySelectorAll('.paper-card');
+                paperCards.forEach(card => {
+                    const header = card.querySelector('.paper-header');
+                    header.addEventListener('click', function() {
+                        togglePaperCard(card);
+                    });
+                });
+            }
+            
+            function togglePaperCard(card) {
+                const isExpanded = card.classList.contains('expanded');
+                
+                // Close all other expanded cards
+                document.querySelectorAll('.paper-card.expanded').forEach(otherCard => {
+                    if (otherCard !== card) {
+                        otherCard.classList.remove('expanded');
+                    }
+                });
+                
+                // Toggle current card
+                if (isExpanded) {
+                    card.classList.remove('expanded');
+                } else {
+                    card.classList.add('expanded');
+                }
+            }
+        });
+        
+        // Global function for downloading papers
+        function downloadPaper(downloadUrl, paperTitle) {
+            const clickedBtn = event.target.closest('.download-btn');
+            
+            if (clickedBtn) {
+                const originalText = clickedBtn.innerHTML;
+                clickedBtn.innerHTML = '<span class="download-icon">⏳</span> Downloading...';
+                clickedBtn.disabled = true;
+                
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = `${paperTitle}.pdf`;
+                link.style.display = 'none';
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                setTimeout(() => {
+                    clickedBtn.innerHTML = originalText;
+                    clickedBtn.disabled = false;
+                }, 2000);
+                
+                console.log(`Downloaded: ${paperTitle}`);
+            }
+        }
+    </script>
+    <script src="../js/theme.js"></script>
+</body>
+</html>
+
+

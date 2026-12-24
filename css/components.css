@@ -527,6 +527,7 @@
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     animation: cardFadeUp 0.45s ease both;
+    contain: layout style paint;
 }
 
 .subjects-grid .subject-card:nth-child(3n+2) {

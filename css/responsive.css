@@ -5,11 +5,11 @@
     padding: 2rem;
     text-align: center;
     cursor: pointer;
-    transition: all 0.4s ease;
-    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     border: 1px solid rgba(255, 255, 255, 0.2);
     position: relative;
     overflow: hidden;
+    contain: layout style paint;
 }
 
 .subject-card::before {

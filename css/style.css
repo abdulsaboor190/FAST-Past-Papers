@@ -38,7 +38,6 @@ body {
 /* Navbar Styles */
 .navbar {
     background: var(--bg-nav);
-    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-light);
     padding: 1rem 2rem;
     display: flex;
@@ -48,6 +47,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
+    transform: translateZ(0);
 }
 
 .logo {

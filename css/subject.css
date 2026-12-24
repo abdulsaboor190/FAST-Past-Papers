@@ -8,7 +8,6 @@
     text-align: center;
     border: 1px solid var(--border-light);
     max-width: 1200px;
-    backdrop-filter: blur(10px);
 }
 
 .breadcrumb {
@@ -100,7 +99,6 @@
     box-shadow: var(--shadow-light);
     flex-wrap: wrap;
     border: 1px solid var(--border-light);
-    backdrop-filter: blur(10px);
 }
 
 .tab-btn {
@@ -152,10 +150,10 @@
     overflow: hidden;
     box-shadow: 0 8px 32px rgba(67, 56, 202, 0.12);
     border: 1px solid rgba(199, 210, 254, 0.3);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     position: relative;
-    backdrop-filter: blur(10px);
+    contain: layout style paint;
 }
 
 .paper-card::before {
@@ -328,7 +326,6 @@
     border-radius: 14px;
     margin-bottom: 1rem;
     border: 1px solid rgba(199, 210, 254, 0.4);
-    backdrop-filter: blur(10px);
     position: relative;
 }
 
@@ -1096,8 +1093,7 @@
     font-weight: 700;
     color: white;
     z-index: 5;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -1171,7 +1167,6 @@
     padding: 1.5rem;
     box-shadow: var(--shadow-medium);
     border: 1px solid var(--border-light);
-    backdrop-filter: blur(10px);
 }
 
 .filter-label {
@@ -2064,8 +2059,7 @@
     border: 2px solid var(--border-light);
     border-radius: 20px;
     box-shadow: var(--shadow-medium);
-    backdrop-filter: blur(10px);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
 }
